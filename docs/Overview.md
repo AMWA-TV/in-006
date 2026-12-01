@@ -180,8 +180,7 @@ This diagram is intended to provide a visual representation of the many aspects 
 
     - **Unique Requirements of this Story:**  Similar to User Story 5, this takes the executive viewpoint instead of the production viewpoint, meaning the focus may be more on financials for the business than on the production resources.  Example scenarios for these models include a show that takes off and suddenly requires many more technical resources or conversely, a show that loses viewers and either moves to a different transmission platform or may be canceled entirely.  This requires models that are agile, such as in functions, features, risk and hosting initially, and continue to be agile such that all of these can be scaled across all layers in capability or potentially shut down.  The elements supporting these models likely need to be defined in a much more granular method, as the time the model exists in its early state may be short – this is what provides value to the media executive.  Essentially, this relates to an initial cost of entry that can then be migrated based on the needs of the business.
 
-11. *As a senior technical manager, I want the ability to move an existing production from the public cloud to on-prem without reconfiguration, so that I can become agile in selecting the deployment platform.*
-
+11. *As a senior technical manager, I want the ability to move an existing production from the public cloud to on-prem without reconfiguration, so that I can become agile in selecting the deployment platform.*  
     
 
     - **Story Title:** *Deployment Models that can migrate between hosting platforms*
@@ -189,3 +188,82 @@ This diagram is intended to provide a visual representation of the many aspects 
     - **Objective:** *Create Agile Deployment Models, that can move between hosting platforms without the need to completely rebuild*
 
     - **Unique Requirements of this Story:**  This requires the deployment models to be extremely portable (potentially platform agnostic), and as such the vendor needs to support all types of deployment models so that the client can migrate these somewhat seamlessly.  As these deployment models are likely quite different, the customer needs to select a vendor that supports portability or be ready to switch vendors as needed.  The functions that are to be ported, and time to redeploy, are concerns in transitioning between platforms.   Proprietary services (vendor specific features) need to be understood to avoid vendor lock-in.  Asking these questions up front in the initial deployment will determine whether the production, resources and license models are transportable.  These concerns are both architectural (in terms of the potential required infrastructure changes), operational (in terms the variance in needs between platforms) of and financial (in terms of the cost models).
+
+12. *As a resource planner or operations manager, I want to know ahead of time whether there will be enough resources (compute, GPU, network, licenses, staff) to run all scheduled services over the coming period, so that I can fix any shortfalls before they affect a production or transmission.*  
+    
+
+    - **Story Title:** *Predicting resource availability for planned services*
+
+    - **Objective:** *Check whether the facility's planned workload fits the resources and licenses available, for any time period in the future.*
+
+    - **Unique Requirements of this Story:**
+        - Planning needs three inputs: a full view of the resources and licenses on every deployment platform, the expected resource footprint of each media function, and the schedule of planned services.
+        - The check should cover everything that limits capacity, not just hardware. That includes license pools, network bandwidth and other limits that aren't technical.
+        - Tiers change the answer. A Tier 1 service with full redundancy may need twice the footprint of a Tier 3 service.
+        - It should be possible to run "what-if" scenarios, such as adding a production or losing a platform, so the business can decide on its own whether to buy or rent capacity.
+        - On-prem platforms have a fixed ceiling, while cloud platforms can grow. The answer should show where the extra capacity would come from and what it would cost.
+
+13. *As a senior systems engineer, I need to find out automatically which deployment platforms, resources and media functions exist in the DMF, so that orchestration, monitoring and planning systems always work from an accurate inventory without manual setup.*
+    
+
+    - **Story Title:** *Discovering what is in the facility*
+
+    - **Objective:** *Provide a vendor-neutral way to list the platforms, resources and available media functions, including their versions and capabilities.*
+
+    - **Unique Requirements of this Story:**
+        - Discovery has to work across on-prem, private cloud, public cloud and hybrid platforms, and across media functions from several vendors.
+        - The inventory changes all the time as functions are spun up and torn down. Systems that depend on it need to be told about changes rather than having to keep asking.
+        - Each media function should describe what it can do (formats, I/O, supported configurations), so it can be selected for a workflow automatically.
+        - Licenses should be discoverable as resources too: what is held, what is in use and what is free.
+        - Without common discovery, every vendor needs its own integration, which adds cost and lock-in. This links to the portability concerns in the platform-migration story.
+
+14. *As a vendor, I need to publish the expected resource usage of my media functions for a given configuration, so that customers can plan capacity, compare options and estimate costs before anything is deployed.*
+    
+
+    - **Story Title:** *Publishing expected resource footprints*
+
+    - **Objective:** *Let a customer ask what it will take to run a media function in a given configuration, before deploying it.*
+
+    - **Unique Requirements of this Story:**
+        - Footprints depend on configuration: resolution, frame rate, number of channels, codec and redundancy mode all change the result. The question should optionally take a configuration as input.
+        - The answer should cover compute, memory, GPU, network bandwidth, storage and licenses, preferably in units that are comparable across vendors.
+        - The figures are a commitment from the vendor, which ties into the Accountability theme. It should be clear how accurate an estimate is.
+        - This information feeds the capacity planning in User Story 12 and the cost and rate-card models in the existing stories.
+
+15. *As an operations engineer (MCR/NOC), I need the status and health of all running media functions, and the current resource usage of the platforms they run on, through one common interface, so that I can spot and fix issues quickly and meet SLAs.*
+    
+
+    - **Story Title:** *Operational monitoring of a DMF*
+
+    - **Objective:** *Give one consistent view of function health and platform load, whichever vendor or platform is involved.*
+
+    - **Unique Requirements of this Story:**
+        - Operators need common definitions of states (for example running, degraded, failed) and of the key metrics, so one tool can monitor functions from different vendors.
+        - Changes should be pushed as events, not only collected by polling, so issues are spotted in time for live production.
+        - It should be possible to trace a media function back to the platform resources it uses, so that an infrastructure fault can be linked to the services it affects. This makes impact analysis and escalation possible.
+        - Exposing metrics may be a licensable feature. A minimum set needed for safe operation should be available without extra licensing.
+
+16. *As a senior technical manager, I want to compare the actual resource and license usage of running services with what was expected and booked, so that I can improve rate cards and TCO models and find over-provisioned or under-used capacity.*
+    
+
+    - **Story Title:** *Planned versus actual resource usage*
+
+    - **Objective:** *Close the loop between planning, metering and the financial models.*
+
+    - **Unique Requirements of this Story:**
+        - Metering has to be auditable and detailed enough to be attributed to each service or production, so that internal cross-charges are possible.
+        - Footprint data from User Story 14 should be compared over time with measured usage.
+        - Usage history should feed back into future capacity forecasts and financial models. This keeps the TCO and rate-card stories grounded in real operating data.
+
+17. *As an operations engineer, I want to spin up, reconfigure or tear down media functions through a vendor-neutral control interface, with resource availability checked first, so that services can be started reliably and on time.*
+    
+
+    - **Story Title:** *Resource-aware control of media functions*
+
+    - **Objective:** *Make lifecycle actions predictable by tying them to resource and license checks.*
+
+    - **Unique Requirements of this Story:**
+        - Before deploying, the system should confirm that resources and licenses are available, and optionally reserve them, so that a deployment doesn't fail partway through.
+        - If resources aren't available, the response should say clearly what is missing, not give a generic failure.
+        - Freeing resources on teardown should be immediately visible to planning and monitoring.
+        - Approval steps and the limits mentioned in the dynamic-scaling story should apply here too.
